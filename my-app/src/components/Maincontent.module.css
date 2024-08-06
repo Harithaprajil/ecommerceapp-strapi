@@ -1,0 +1,13 @@
+.content {
+    padding:0;
+    margin:0;
+    box-sizing: border-box;
+    height: 40vh;
+    background-color: white;
+    text-align: center;
+  }
+
+  div h1 {
+    margin: 0;
+  }
+

@@ -1,0 +1,13 @@
+.header {
+    height: 25vh;
+    padding:0;
+    margin: 0;
+    background-color:violet ;
+    /* box-sizing: border-box;
+     */
+ }
+ .header1{
+text-align: center;
+
+ }
+

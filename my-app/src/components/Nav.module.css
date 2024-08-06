@@ -1,0 +1,12 @@
+.nav {
+    padding:0;
+    height: 10vh;
+    background-color: rgb(134, 22, 189);
+    color: white;
+    margin:0;
+    box-sizing: border-box;
+    text-align: center;
+    position: relative;
+    top: 0;
+
+}
