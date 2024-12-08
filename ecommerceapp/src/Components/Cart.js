@@ -16,14 +16,14 @@ function Cart() {
             .map((item) => (
               <div className={styles.carttable} key={item.id}>
                 <div className={styles.cartbox1}>
-                  <img src={item.image} height={"150px"} alt={item.title} />
+                  <img src={"http://localhost:1337"+item.images.url} height={"150px"} alt={item.images.url} />
                 </div>
                 <div className={styles.cartbox2}>
                   <div
                     className={styles.cartitembox}
                     style={{ fontsize: "12px" }}
                   >
-                    <h4>{item.title}</h4>
+                    <h5>{item.title}</h5>
                   </div>
                   <div className={styles.cartitembox}>
                     <p style={{color:"red",fontSize:"25px"}}>{item.price}</p>

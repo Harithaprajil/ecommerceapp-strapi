@@ -7,9 +7,7 @@ import { useEffect, useState } from "react";
 
 
 const Products = () => {
-  // function addtocart(prods) {
-  //   console.log("products",prods);
-  // }
+
   const[searchText ,setSearchText] = useState('');
   const onSearchChange= ($e)=>{
     setSearchText($e.target.value);
@@ -17,8 +15,8 @@ const Products = () => {
   const [ProductList,setProductlist] = useState([]);
   
   function loadProductsBySearchText() {
-    fetch('https://fakestoreapi.com/products').then((response)=>{
-      response.json().then ((data)=>{setProductlist(data);
+    fetch('http://localhost:1337/api/products?populate=*').then((response)=>{
+      response.json().then ((data)=>{ setProductlist(data.data);
 
       })
     })
@@ -28,11 +26,11 @@ const Products = () => {
   },[searchText]);
   
   const filteredproducts= ProductList.filter((p)=>{
-    return p.category.toLowerCase().includes(searchText);
+    return p.categories.toLowerCase().includes(searchText);
   })
   
    
-// const classnamefortitle = [styles.container,commonStyles.headeinnerBody].join(' ')
+
   return (
     <>
       <div className={commonStyles.headeinnerBody}> 
@@ -46,11 +44,7 @@ const Products = () => {
         }) 
         }
       </div>
-      {/* <div>
-        {
-          <Productdetail productdetail = {ProductList}/>
-        }
-      </div> */}
+
     
       <div id='test'></div>
     </>

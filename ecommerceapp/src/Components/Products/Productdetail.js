@@ -9,10 +9,10 @@ const Productdetail = (props) => {
   const { cartItems, addToCart } = useContext(CartContext);
 
   function getProductDetails() {
-    fetch("https://fakestoreapi.com/products/" + params.id).then((response) => {
+    fetch("http://localhost:1337/api/products/" + params.id+"?populate=*").then((response) => {
       response.json().then((data) => {
-        setProductDetail(data);
-        console.log(data);
+        data.data.url = data.data.images.url;
+        setProductDetail(data.data);
       });
     });
   }
@@ -30,7 +30,7 @@ const Productdetail = (props) => {
     <div className={productdesign}>
       <div className={prostyle.prodetail}>
         <div className={prostyle.prodetailtable1}>
-          <img src={productDetail.image} height={"250px"} />
+            <img src={"http://localhost:1337"+productDetail.url} height={"250px"} />
         </div>
         <div className={prostyle.prodetailtable2}>
           <div className={prostyle.prodetailbox}>
